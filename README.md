@@ -569,7 +569,7 @@ inpatient Avg Duration Hrs =
 AVERAGE(encounters[Encounter_Duration]) / 60
 ```
 
-17. Key Findings & Insights
+## 17. Key Findings & Insights
 ```
 ## 17. Key Findings & Insights
 ### Finding 1 — Ambulatory Care Dominates
@@ -637,7 +637,7 @@ AVERAGE(encounters[Encounter_Duration]) / 60
 | Slicers duplicated on Page 2 | Moved to clean bottom row | Sync slicers across pages |
 ```
 
-20. Project Conclusion & Monitoring
+## 20. Project Conclusion & Monitoring
 ```
 The Hospital Records Analysis delivered:
 
@@ -662,7 +662,7 @@ The Hospital Records Analysis delivered:
 
 ```
 
-21. Appendices
+## 21. Appendices
 ``` sql
 Appendix A — Key SQL Scripts
 Row count check:
