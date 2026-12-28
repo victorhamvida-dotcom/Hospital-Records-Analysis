@@ -568,8 +568,9 @@ AVERAGEX(
 inpatient Avg Duration Hrs = 
 AVERAGE(encounters[Encounter_Duration]) / 60
 ```
-```
+
 17. Key Findings & Insights
+```
 ## 17. Key Findings & Insights
 ### Finding 1 — Ambulatory Care Dominates
 1. 44.95% of encounters are ambulatory
@@ -604,10 +605,9 @@ AVERAGE(encounters[Encounter_Duration]) / 60
 1. 18–34: $4,869 average OOP (highest)
 2. 65+: $2,263 average OOP
 ```
-```
 
 ## 18. Business Recommendations
-
+```
 | # | Recommendation | Rationale |
 |---|---|---|
 | 1 | Prioritise elderly chronic care | 68% of volume in 65+ |
@@ -620,9 +620,9 @@ AVERAGE(encounters[Encounter_Duration]) / 60
 | 8 | Maternity as top cost centre | $20.9M — dedicated budgeting |
 
 ```
-```
-## 19. Challenges & Solutions
 
+## 19. Challenges & Solutions
+```
 | Challenge | Solution | Lesson |
 |---|---|---|
 | Flat File Wizard set `Id` as nullable | `ALTER COLUMN ... NOT NULL` before PK | PK columns must be NOT NULL |
@@ -636,8 +636,9 @@ AVERAGE(encounters[Encounter_Duration]) / 60
 | Display units hidden in Card visual | Change "Apply settings to: All" → specific card | New card visual is field-level |
 | Slicers duplicated on Page 2 | Moved to clean bottom row | Sync slicers across pages |
 ```
-```
+
 20. Project Conclusion & Monitoring
+```
 The Hospital Records Analysis delivered:
 
 ✅ Complete SQL database (hospital_db) — 5 tables, 4 PKs, 5 FKs
@@ -660,8 +661,9 @@ The Hospital Records Analysis delivered:
 | Documentation update | After any schema/data change |
 
 ```
-``` sql
+
 21. Appendices
+``` sql
 Appendix A — Key SQL Scripts
 Row count check:
 
