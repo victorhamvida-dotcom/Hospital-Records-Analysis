@@ -27,11 +27,11 @@
 14. [Procedure Analysis (EDA)](#14-procedure-analysis-eda)
 15. [Key Performance Indicators (KPIs)](#15-key-performance-indicators-kpis)
 16. [Power BI Dashboard](#16-power-bi-dashboard)
-17. [Key Findings & Insights](#17-key-findings--insights)
-18. [Business Recommendations](#18-business-recommendations)
-19. [Challenges & Solutions](#19-challenges--solutions)
-20. [Project Conclusion & Monitoring](#20-project-conclusion--monitoring)
-21. [Appendices](#21-appendices)
+17. [Key Findings & Insights]([#17-key-findings--insights](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis#17-key-findings--insights))
+18. [Business Recommendations](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis#18-business-recommendations)
+19. [Challenges & Solutions](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis#19-challenges--solutions)
+20. [Project Conclusion & Monitoring](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis#20-project-conclusion--monitoring)
+21. [Appendices](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis#21-appendices)
 
 ---
 
