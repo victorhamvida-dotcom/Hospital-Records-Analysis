@@ -162,7 +162,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 | `procedures` | `START`/`STOP` → `datetime2(7)` · `BASE_COST` → `decimal(18,2)` |
 | `organizations` | `ZIP` → `nvarchar(10)` · `LAT`/`LON` → `decimal(9,6)` |
 
-![Schema of the encounters table](all%20screen%20shots%20are%20here/01_schema_encounters.png)
+![Schema of the encounters table](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/01_schema_encounters.png.png)
 *Caption: Schema of the encounters table — 14 columns with data types (after import)*
 
 ---
@@ -189,7 +189,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 | `procedures` | START, STOP, PATIENT, ENCOUNTER, CODE, DESCRIPTION, BASE_COST, REASONCODE, REASONDESCRIPTION |
 | `organizations` | Id, NAME, ADDRESS, CITY, STATE, ZIP, LAT, LON |
 
-![Row counts per table](all%20screen%20shots%20are%20here/02_row_counts.png)
+![Row counts per table](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/02_row_counts.png.png)
 *Caption: SSMS row counts per table*
 
 ---
@@ -215,7 +215,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 | `FK_Encounters_procedures` | `procedures` | `ENCOUNTER` | `encounters(Id)` |
 | `FK_Patients_procedures` | `procedures` | `PATIENT` | `patients(Id)` |
 
-![ER Diagram](all%20screen%20shots%20are%20here/03_er_diagram.png)
+![ER Diagram](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/03_er_diagram.png.png)
 *Caption: SSMS Database Diagram — 5 tables, 4 PKs, 5 FKs*
 
 ---
@@ -258,7 +258,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 
 **Decision:** 68 post-death encounters left untouched — possible real-world late billing — documented only.
 
-![Data quality verification](all%20screen%20shots%20are%20here/04_data_quality_checks.png)
+![Data quality verification](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/04_data_quality_checks.png.png)
 *Caption: SSMS data quality verification results*
 
 ---
@@ -340,7 +340,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 
 **ZIP:** 68 distinct ZIPs · Top ZIP = **02151** (41 patients)
 
-![Patient demographics](all%20screen%20shots%20are%20here/05_patient_demographics.png)
+![Patient demographics](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/05_patient_demographics.png.png)
 *Caption: SSMS patient demographics query results*
 
 ---
@@ -419,7 +419,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 
 > Caveat: counts reflect **qualifying encounter pairs** — not distinct readmission events.
 
-![Encounter analysis](all%20screen%20shots%20are%20here/06_encounter_analysis.png)
+![Encounter analysis](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/06_encounter_analysis.png.png)
 *Caption: SSMS encounter trends, class distribution, top diagnoses*
 
 ---
@@ -472,7 +472,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 | F | $2,150.47 | 31.04% | 14,924 |
 | M | $2,955.44 | 33.51% | 12,967 |
 
-![Financial analysis](all%20screen%20shots%20are%20here/07_financial_analysis.png)
+![Financial analysis](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/07_financial_analysis.png.png)
 *Caption: SSMS financial analysis results*
 
 ---
@@ -509,7 +509,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 | 9 | Subcutaneous immunotherapy | $11,835.50 | 54 |
 | 10 | Combined chemotherapy and radiation therapy | $11,796.39 | 444 |
 
-![Procedure analysis](all%20screen%20shots%20are%20here/08_procedure_analysis.png)
+![Procedure analysis](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/08_procedure_analysis.png.png)
 *Caption: SSMS procedure analysis results*
 
 ---
@@ -539,7 +539,7 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 - **6 KPI cards:** 27,891 · $101,514,376 · 974 · $3,640 · 8,807 · 36.8
 - **Charts:** Encounters by Class · Claim Cost by Payer · Encounters by Year · Age Group Distribution
 
-![Page 1 — Executive Overview](all%20screen%20shots%20are%20here/09_dashboard_page1.png)
+![Page 1 — Executive Overview](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/09_dashboard_page1.png.png)
 *Caption: Page 1 — Hospital Executive Overview dashboard*
 
 ### Page 2 — Hospital Detailed Analysis
@@ -548,12 +548,12 @@ Hospital management needs a consolidated, trustworthy view of its patient datase
 - **Charts:** Top 10 Diagnoses by Cost · Top 10 Procedures · Coverage % by Payer · Avg Out-of-Pocket by Age
 - **3 Slicers:** Year slider · Encounter Class dropdown · Payer dropdown
 
-![Page 2 — Detailed Insights](all%20screen%20shots%20are%20here/10_dashboard_page2.png)
+![Page 2 — Detailed Insights](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/10_dashboard_page2.png)
 *Caption: Page 2 — Hospital Detailed Insights dashboard*
 
 ### Power BI Model
 
-![Power BI Model](all%20screen%20shots%20are%20here/11_powerbi_model.png)
+![Power BI Model](https://github.com/victorhamvida-dotcom/Hospital-Records-Analysis/blob/main/11_powerbi_model.png.png)
 *Caption: Power BI Model view — 5 tables, 5 relationships, DirectQuery*
 
 ### DAX Measures
@@ -567,6 +567,8 @@ AVERAGEX(
 
 inpatient Avg Duration Hrs = 
 AVERAGE(encounters[Encounter_Duration]) / 60
+```
+```
 17. Key Findings & Insights
 Finding 1 — Older Patient Population Drives Volume
 60.3% of patients are 65+ (587 of 974)
@@ -607,6 +609,8 @@ Finding 8 — Wellness Bundles 5.49 Procedures per Visit
 Wellness avg 5.49 procedures/encounter (highest)
 
 Urgentcare avg 1.01 (lowest)
+```
+```
 
 18. Business Recommendations
 #	Recommendation	Rationale
@@ -618,6 +622,9 @@ Urgentcare avg 1.01 (lowest)
 6	Check commercial payer coverage	0–32% — verify generation pattern or real gap
 7	Monitor 18-34 out-of-pocket	Highest OOP — targeted financial assistance
 8	Maternity as top cost centre	$20.9M — dedicated budgeting
+
+```
+```
 19. Challenges & Solutions
 Challenge	Solution	Lesson
 Flat File Wizard set Id as nullable	ALTER COLUMN ... NOT NULL before PK	PK columns must be NOT NULL
@@ -630,6 +637,9 @@ Coverage % 100× too big	Removed *100 from DAX	% format multiplies by 100
 Diagnosis costs misread by 10×	Verified via SQL count × avg = sum	Verify critical figures
 Display units hidden in Card visual	Change "Apply settings to: All" → specific card	New card visual is field-level
 Slicers duplicated on Page 2	Moved to clean bottom row	Sync slicers across pages
+
+```
+```
 20. Project Conclusion & Monitoring
 The Hospital Records Analysis delivered:
 
@@ -649,6 +659,9 @@ Power BI Refresh	Manual (Home → Refresh) — DirectQuery reads live
 Data quality re-check	Monthly — re-run SQL quality scripts
 KPI tracking	Refresh dashboard; compare to prior period
 Documentation update	After any schema/data change
+
+```
+``` sql
 21. Appendices
 Appendix A — Key SQL Scripts
 Row count check:
@@ -684,6 +697,10 @@ FROM dbo.encounters e
 JOIN dbo.payers p ON e.PAYER = p.Id
 GROUP BY p.NAME
 ORDER BY Total_Claim_Cost DESC;
+
+
+```
+```
 Appendix B — Reference Files
 citation.txt — Synthea citation
 
