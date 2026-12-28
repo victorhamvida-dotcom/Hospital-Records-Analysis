@@ -570,74 +570,71 @@ AVERAGE(encounters[Encounter_Duration]) / 60
 ```
 ```
 17. Key Findings & Insights
-Finding 1 — Older Patient Population Drives Volume
-60.3% of patients are 65+ (587 of 974)
+## 17. Key Findings & Insights
+### Finding 1 — Ambulatory Care Dominates
+1. 44.95% of encounters are ambulatory
+2. With outpatient (22.59%) = 67.5% of all encounters
+3. Inpatient is only 4.07%
 
-65+ generates 19,017 encounters = 68% of all
+### Finding 2 — Inpatient Stays Average 36.8 Hours
+1. ~1.5 days per admission
+2. Wellness and urgentcare average ~15 minutes
 
-Finding 2 — Uninsured Encounters Are Largest Cost Bucket
-8,807 encounters (31.6%) are NO_INSURANCE
+### Finding 3 — Normal Pregnancy is Top Cost Diagnosis
+1. $20,920,673 total claim cost
+2. 1,341 encounters · average $15,601
 
-$49,259,290 total — highest of any payer
+### Finding 4 — Older Patient Population Drives Volume
+1. 60.3% of patients are 65+ (587 of 974)
+2. 65+ generates 19,017 encounters = 68% of all
 
-Finding 3 — Public Payers Cover the Most
-Medicaid 74.6%, Medicare 63.0%
+### Finding 5 — Public Payers Cover the Most
+1. Medicaid 74.6% · Medicare 63.0%
+2. Commercial payers 0–32% in this dataset
 
-Commercial payers 0–32% in this dataset
+### Finding 6 — Uninsured Encounters Are Largest Cost Bucket
+1. 8,807 encounters (31.6%) are NO_INSURANCE
+2. $49,259,290 total — highest of any payer
 
-Finding 4 — Youngest Adults Pay Highest Out-of-Pocket
-18-34: $4,869 avg OOP (highest)
+### Finding 7 — Wellness Bundles 5.49 Procedures per Visit
+1. Wellness average 5.49 procedures/encounter (highest)
+2. Urgentcare average 1.01 (lowest)
 
-65+: $2,263 avg OOP
-
-Finding 5 — Inpatient Stays Average 36.8 Hours
-~1.5 days per admission
-
-Wellness & urgentcare avg ~15 minutes
-
-Finding 6 — Ambulatory Care Dominates
-44.95% of encounters; with outpatient = 67.5%
-
-Inpatient only 4.07%
-
-Finding 7 — Normal Pregnancy is Top Cost Diagnosis
-$20,920,673 total claim cost
-
-1,341 encounters · avg $15,601
-
-Finding 8 — Wellness Bundles 5.49 Procedures per Visit
-Wellness avg 5.49 procedures/encounter (highest)
-
-Urgentcare avg 1.01 (lowest)
+### Finding 8 — Youngest Adults Pay Highest Out-of-Pocket
+1. 18–34: $4,869 average OOP (highest)
+2. 65+: $2,263 average OOP
 ```
 ```
 
-18. Business Recommendations
-#	Recommendation	Rationale
-1	Prioritise elderly chronic care	68% of volume in 65+
-2	Address NO_INSURANCE burden	31.6% encounters · $49.3M
-3	Standardise wellness bundles	5.49 procedures/visit — template for other classes
-4	Review urgentcare cost anomaly	$21,753/procedure — verify pricing logic
-5	Investigate 68 post-death encounters	Data quality flag for billing audit
-6	Check commercial payer coverage	0–32% — verify generation pattern or real gap
-7	Monitor 18-34 out-of-pocket	Highest OOP — targeted financial assistance
-8	Maternity as top cost centre	$20.9M — dedicated budgeting
+## 18. Business Recommendations
+
+| # | Recommendation | Rationale |
+|---|---|---|
+| 1 | Prioritise elderly chronic care | 68% of volume in 65+ |
+| 2 | Address NO_INSURANCE burden | 31.6% encounters · $49.3M |
+| 3 | Standardise wellness bundles | 5.49 procedures/visit — template for other classes |
+| 4 | Review urgentcare cost anomaly | $21,753/procedure — verify pricing logic |
+| 5 | Investigate 68 post-death encounters | Data quality flag for billing audit |
+| 6 | Check commercial payer coverage | 0–32% — verify generation pattern or real gap |
+| 7 | Monitor 18-34 out-of-pocket | Highest OOP — targeted financial assistance |
+| 8 | Maternity as top cost centre | $20.9M — dedicated budgeting |
 
 ```
 ```
-19. Challenges & Solutions
-Challenge	Solution	Lesson
-Flat File Wizard set Id as nullable	ALTER COLUMN ... NOT NULL before PK	PK columns must be NOT NULL
-Msg 2714 — FK already exists	Confirmed via sys.foreign_keys — skipped duplicate	Always check before re-creating
-Msg 343 — ALTER TABLES (plural)	Fixed to ALTER TABLE (singular)	T-SQL keywords are singular
-Readmission counts huge (14k+)	Documented as "encounter pairs"	Clarify metric definitions
-2014-02 anomaly (1,178 encounters)	Flagged in documentation	Investigate volume spikes
-Power BI currency missing on charts	Data format → Currency per field	Format applies per measure
-Coverage % 100× too big	Removed *100 from DAX	% format multiplies by 100
-Diagnosis costs misread by 10×	Verified via SQL count × avg = sum	Verify critical figures
-Display units hidden in Card visual	Change "Apply settings to: All" → specific card	New card visual is field-level
-Slicers duplicated on Page 2	Moved to clean bottom row	Sync slicers across pages
+## 19. Challenges & Solutions
 
+| Challenge | Solution | Lesson |
+|---|---|---|
+| Flat File Wizard set `Id` as nullable | `ALTER COLUMN ... NOT NULL` before PK | PK columns must be NOT NULL |
+| Msg 2714 — FK already exists | Confirmed via `sys.foreign_keys` — skipped duplicate | Always check before re-creating |
+| Msg 343 — `ALTER TABLES` (plural) | Fixed to `ALTER TABLE` (singular) | T-SQL keywords are singular |
+| Readmission counts huge (14k+) | Documented as "encounter pairs" | Clarify metric definitions |
+| 2014-02 anomaly (1,178 encounters) | Flagged in documentation | Investigate volume spikes |
+| Power BI currency missing on charts | Data format → Currency per field | Format applies per measure |
+| Coverage % 100× too big | Removed `*100` from DAX | `%` format multiplies by 100 |
+| Diagnosis costs misread by 10× | Verified via SQL count × avg = sum | Verify critical figures |
+| Display units hidden in Card visual | Change "Apply settings to: All" → specific card | New card visual is field-level |
+| Slicers duplicated on Page 2 | Moved to clean bottom row | Sync slicers across pages |
 ```
 ```
 20. Project Conclusion & Monitoring
@@ -653,12 +650,14 @@ The Hospital Records Analysis delivered:
 
 ✅ 8 business recommendations — grounded in real data
 
-Monitoring Plan
-Activity	Frequency
-Power BI Refresh	Manual (Home → Refresh) — DirectQuery reads live
-Data quality re-check	Monthly — re-run SQL quality scripts
-KPI tracking	Refresh dashboard; compare to prior period
-Documentation update	After any schema/data change
+## Monitoring Plan
+
+| Activity | Frequency |
+|---|---|
+| Power BI Refresh | Manual (Home → Refresh) — DirectQuery reads live |
+| Data quality re-check | Monthly — re-run SQL quality scripts |
+| KPI tracking | Refresh dashboard; compare to prior period |
+| Documentation update | After any schema/data change |
 
 ```
 ``` sql
