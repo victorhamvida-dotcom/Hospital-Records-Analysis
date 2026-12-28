@@ -1,0 +1,36 @@
+﻿Table,Field,Description,,Table,Field,Description
+encounters,,Patient encounter data,,organizations,,Hospital details
+encounters,Id,Primary Key. Unique Identifier of the encounter.,,organizations,Id,Primary key of the Organization.
+encounters,Start,The date and time (iso8601 UTC Date (yyyy-MM-dd'T'HH:mm'Z')) the encounter started,,organizations,Name,Name of the Organization.
+encounters,Stop,The date and time (iso8601 UTC Date (yyyy-MM-dd'T'HH:mm'Z')) the encounter concluded,,organizations,Address,Organization's street address without commas or newlines.
+encounters,Patient,Foreign key to the Patient.,,organizations,City,Street address city.
+encounters,Organization,Foreign key to the Organization.,,organizations,State,Street address state abbreviation.
+encounters,Payer,Foreign key to the Payer.,,organizations,Zip,Street address zip or postal code.
+encounters,EncounterClass,"The class of the encounter, such as ambulatory, emergency, inpatient, wellness, or urgentcare",,organizations,Lat,Latitude of Organization's address.
+encounters,Code,Encounter code from SNOMED-CT,,organizations,Lon,Longitude of Organization's address.
+encounters,Description,Description of the type of encounter.,,,,
+encounters,Base_Encounter_Cost,"The base cost of the encounter, not including any line item costs related to medications, immunizations, procedures, or other services.",,patients,,Patient demographic data.
+encounters,Total_Claim_Cost,"The total cost of the encounter, including all line items.",,patients,Id,Primary Key. Unique Identifier of the patient.
+encounters,Payer_Coverage,The amount of cost covered by the Payer.,,patients,BirthDate,The date (YYYY-MM-DD) the patient was born.
+encounters,ReasonCode,"Diagnosis code from SNOMED-CT, only if this encounter targeted a specific condition.",,patients,DeathDate,The date (YYYY-MM-DD) the patient died.
+encounters,ReasonDescription,Description of the reason code.,,patients,Prefix,"Name prefix, such as Mr., Mrs., Dr., etc."
+,,,,patients,First,First name of the patient.
+payers,,Insurance payer data.,,patients,Middle,Middle name of the patient.
+payers,Id,Primary key of the Payer (e.g. Insurance).,,patients,Last,Last or surname of the patient.
+payers,Name,Name of the Payer.,,patients,Suffix,"Name suffix, such as PhD, MD, JD, etc."
+payers,Address,Payer's street address without commas or newlines.,,patients,Maiden,Maiden name of the patient.
+payers,City,Street address city.,,patients,Marital,"Marital Status. M is married, S is single. Currently no support for divorce (D) or widowing (W)"
+payers,State_Headquartered,Street address state abbreviation.,,patients,Race,Description of the patient's primary race.
+payers,Zip,Street address zip or postal code.,,patients,Ethnicity,Description of the patient's primary ethnicity.
+payers,Phone,Payer's phone number.,,patients,Gender,"Gender. M is male, F is female."
+,,,,patients,BirthPlace,Name of the town where the patient was born.
+procedures,,Patient procedure data including surgeries.,,patients,Address,Patient's street address without commas or newlines.
+procedures,Start,The date and time (iso8601 UTC Date (yyyy-MM-dd'T'HH:mm'Z')) the procedure was performed.,,patients,City,Patient's address city.
+procedures,Stop,"The date and time (iso8601 UTC Date (yyyy-MM-dd'T'HH:mm'Z')) the procedure was completed, if applicable.",,patients,State,Patient's address state.
+procedures,Patient,Foreign key to the Patient.,,patients,County,Patient's address county.
+procedures,Encounter,Foreign key to the Encounter where the procedure was performed.,,patients,FIPS County Code,Patient's FIPS county code.
+procedures,Code,Procedure code from SNOMED-CT,,patients,Zip,Patient's zip code.
+procedures,Description,Description of the procedure.,,patients,Lat,Latitude of Patient's address.
+procedures,Base_Cost,The line item cost of the procedure.,,patients,Lon,Longitude of Patient's address.
+procedures,ReasonCode,Diagnosis code from SNOMED-CT specifying why this procedure was performed.,,,,
+procedures,ReasonDescription,Description of the reason code.,,,,
